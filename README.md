@@ -2,6 +2,8 @@
 
 A drag-and-drop form builder built with **React**, **TypeScript**, **Tailwind CSS**, and **@dnd-kit**. Easily create, edit, sort, and preview dynamic forms. Supports HTML and React Hook Form code generation.
 
+**[Try the live demo](https://react-form-builder-sm.vercel.app)**
+
 ## 🔥 Features
 
 - 🧱 Drag & Drop to add and reorder fields
@@ -35,8 +37,8 @@ A drag-and-drop form builder built with **React**, **TypeScript**, **Tailwind CS
 ## 🚀 Getting Started
 
 ```bash
-git clone https://github.com/your-username/react-form-builder.git
-cd react-form-builder
+git clone https://github.com/smagne87/form-builder.git
+cd form-builder
 npm install
 npm run dev
 ```
