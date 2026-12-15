@@ -28,6 +28,7 @@ const App = () => {
   const [isPreviewMode, setIsPreviewMode] = useState(false);
   const [showHTML, setShowHTML] = useState(false);
   const [html, setHtml] = useState("");
+  const [codeTitle, setCodeTitle] = useState("");
 
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
@@ -48,7 +49,7 @@ const App = () => {
           label: `${
             draggedType.charAt(0).toUpperCase() + draggedType.slice(1)
           } Field`,
-          name: `${draggedType}_${id}`,
+          name: `${draggedType}_${id.slice(0, 8)}`,
           placeholder:
             draggedType !== "checkbox" ? "Enter value..." : undefined,
           required: false,
@@ -81,12 +82,14 @@ const App = () => {
   const handleGenerateHTML = () => {
     const generated = generateFormHTML(fields);
     setHtml(generated);
+    setCodeTitle("Generated HTML");
     setShowHTML(true);
   };
 
   const handleGenerateReactCode = () => {
     const jsx = generateReactHookFormCode(fields);
     setHtml(jsx);
+    setCodeTitle("Generated React code");
     setShowHTML(true);
   };
 
@@ -153,7 +156,11 @@ const App = () => {
         </div>
       </main>
       {showHTML && (
-        <PreviewModal html={html} onClose={() => setShowHTML(false)} />
+        <PreviewModal
+          title={codeTitle}
+          html={html}
+          onClose={() => setShowHTML(false)}
+        />
       )}
     </DndContext>
   );
